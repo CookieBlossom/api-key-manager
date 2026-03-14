@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model ApiKey {
+  id String @id @default(uuid())
+  key String @unique
+  name String
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+}
