@@ -6,12 +6,10 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-
-
 model ApiKey {
   id String @id @default(uuid())
-  key String @unique
   name String
+  hash String
   active Boolean @default(true)
   createdAt DateTime @default(now())
 }
